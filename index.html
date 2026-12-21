@@ -1,26 +1,199 @@
 <!DOCTYPE html>
+<meta charset="utf-8">
 <body background="goose.jpg" style="font-family: chalkboard">
   <h1>NYE PAR TAY</h1>
   <h2>1450 BIG FLAT RD</h2>
+  <h2>7pm ish?</h2>
+  <style>
+    /* Shimmering gold text with twinkling sparkles */
+    #attire span.txt {
+      background: linear-gradient(110deg, #b8860b 35%, #fff8c0 50%, #b8860b 65%) 0 0 / 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 4px #ffd700) drop-shadow(1px 1px 0 #000);
+      animation: shimmer 2.5s linear infinite;
+    }
+    #attire .spark { display: inline-block; animation: twinkle 1.2s ease-in-out infinite; }
+    #attire .spark:last-child { animation-delay: 0.6s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.7) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+    }
+  </style>
+  <h3 id="attire"><span class="spark">✨</span> <span class="txt">Festive attire appreciated</span> <span class="spark">✨</span></h3>
   <b>ACTIVITIES:</b>
   <ul>
 	  <li> FARM FUN </li>
 	  <li> CHAMPAGNE </li>
-	  <li> PSYCHOACTIVES </li>
-	  <li> PRIME RIB (??) </li>
+	  
+	  <li> PRIME RIB? or some other NYE Foods</li>
 	  <li> HOT TUB (small) </li>
           <li> BONFIRE (big?) BRING SCRAP WOOD!!</li>
           <li> EGGS FOR BREAKFAST</li>
           <li> GOOSE HONKING/HANDLING (soft underbelly)</li>
           <li> STARGAZING</li>
-          <li> 4-WHEELER (drunk drivign)</li>
-          <li> FIREWORKS (???)</li>
+          <li> drunk driving the 4-WHEELER</li>
+          <li> PSYCHOACTIVES? </li>
   </ul>
   <p>
-  YOU CAN STAY HERE WE'VE GOT PLENTRY OF SPACE N DA ROADS ARE <b>SLICK!!</b>
+  You can swing by for a short time or stay the night. We have plenty of space and blankets and pillows and the roads are p <b>SLICK!!</b>
   </p>
-  <h3>FUCK PARTIFUL!!!! RSVP BELOW!!!!!</h3>
+  <h3>Let us know if you can come</h3>
   </p>
-  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeU9_Q-zjeEpcPKwpEGy21k240M5mkYmxAwk9W9EfXh_n1rdw/viewform?embedded=true" width="640" height="607" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+  <style>
+    #rsvp { font-family: inherit; font-size: 1.2em; }
+    #rsvp input[type=text] { font: inherit; padding: 4px 8px; border: 3px dashed black; background: rgba(255,255,255,0.8); }
+    /* Gold-on-black button with a moving shimmer */
+    #rsvp button {
+      font: inherit; font-weight: bold; padding: 10px 24px; cursor: pointer;
+      color: #ffd700; border: 3px solid #ffd700; border-radius: 999px;
+      background: linear-gradient(110deg, #111 40%, #5a4a00 50%, #111 60%) 0 0 / 300% 100%;
+      box-shadow: 0 0 10px #ffd700, inset 0 0 6px #ffd700;
+      text-shadow: 0 0 6px #ffd700;
+      animation: shimmer 2.5s linear infinite;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    #rsvp button:hover { transform: scale(1.08) rotate(-2deg); box-shadow: 0 0 25px #ffd700, inset 0 0 10px #ffd700; }
+    #rsvp button:disabled { opacity: 0.6; cursor: wait; }
+    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  </style>
+  <form id="rsvp">
+    <p><label>NAME: <input type="text" name="entry.455224780" required></label></p>
+    <p>+1?
+      <label><input type="radio" name="entry.154422457" value="yes"> YES</label>
+      <label><input type="radio" name="entry.154422457" value="no"> NO</label>
+    </p>
+    <button type="submit">I'M COMING!!!</button>
+  </form>
+  <script>
+    // Post to the Google Form in the background (no-cors: response is opaque)
+    const form = document.getElementById('rsvp');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = 'SENDING...';
+      try {
+        await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeU9_Q-zjeEpcPKwpEGy21k240M5mkYmxAwk9W9EfXh_n1rdw/formResponse', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(new FormData(form)),
+        });
+        const r = btn.getBoundingClientRect();
+        form.innerHTML = '<h2 class="yay">HELL YEAH SEE U THERE!!!</h2>';
+        burst(r.left + r.width / 2, r.top + r.height / 2);
+        flyFlock(15, 0);
+        flyFlock(45, 900);
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'UH OH TRY AGAIN';
+      }
+    });
+  </script>
+
+  <style>
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+    .yay { display: inline-block; animation: pop 0.7s cubic-bezier(.3,1.6,.5,1) both; }
+    @keyframes pop {
+      0% { transform: scale(0) rotate(-20deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    /* Flock flies left to right across the screen */
+    .flock { position: fixed; left: 0; width: 0; pointer-events: none; z-index: 11;
+      animation: fly 5s linear forwards; }
+    @keyframes fly { from { transform: translateX(-60vw); } to { transform: translateX(130vw); } }
+    .goose { position: absolute; width: 90px; animation: bob 0.9s ease-in-out infinite alternate; }
+    @keyframes bob { to { margin-top: 10px; } }
+    .goose .wing { transform-box: fill-box; transform-origin: bottom; animation: flap 0.35s ease-in-out infinite alternate; }
+    @keyframes flap { to { transform: scaleY(-0.7); } }
+  </style>
+  <canvas id="confetti"></canvas>
+  <template id="goose-svg">
+    <svg class="goose" viewBox="0 0 120 60">
+      <path class="wing" d="M48 32 Q60 2 80 6 Q72 20 68 32 Z" fill="#4a4a4a"/>
+      <polygon points="27,33 8,27 11,41" fill="#5e5e5e"/>
+      <ellipse cx="55" cy="35" rx="30" ry="11" fill="#8a8a8a"/>
+      <ellipse cx="55" cy="40" rx="22" ry="5" fill="#d0d0d0"/>
+      <path d="M78 32 Q90 26 100 22" stroke="#6f6f6f" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <circle cx="102" cy="21" r="6.5" fill="#6f6f6f"/>
+      <polygon points="107,18 119,22 107,25" fill="#f39c32"/>
+      <circle cx="104" cy="19" r="1.2" fill="#000"/>
+      <path class="wing" d="M42 32 Q52 0 74 4 Q66 20 62 32 Z" fill="#5e5e5e"/>
+    </svg>
+  </template>
+  <script>
+    // Canvas confetti: gentle continuous fall + bursts
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#ffd700', '#fff8c0', '#c0c0c0', '#ff4d6d', '#4dd2ff', '#b388ff'];
+    let W, H, parts = [];
+    function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+    addEventListener('resize', resize);
+    resize();
+
+    function piece(x, y, vx, vy, isBurst) {
+      return { x, y, vx, vy, isBurst, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
+        c: colors[Math.random() * colors.length | 0], t: Math.random() * 6.28 };
+    }
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let i = 0; i < 70; i++) parts.push(piece(Math.random() * W, Math.random() * H, 0, 1 + Math.random() * 1.5, false));
+    }
+
+    function burst(x, y) {
+      for (let i = 0; i < 250; i++) {
+        const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 0.9;
+        const s = 8 + Math.random() * 12;
+        parts.push(piece(x, y, Math.cos(a) * s, Math.sin(a) * s, true));
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      parts = parts.filter(p => {
+        p.t += 0.05;
+        if (p.isBurst) { p.vy = Math.min(p.vy + 0.25, 6); p.vx *= 0.98; } // gravity + drag
+        p.x += p.vx + (p.isBurst ? 0 : Math.sin(p.t) * 0.6);
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > H + 20) {
+          if (p.isBurst) return false;
+          p.y = -20; p.x = Math.random() * W; // recycle ambient pieces
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(1, Math.cos(p.t * 2)); // flutter
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        return true;
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // V-formation of flapping geese
+    const gooseTpl = document.getElementById('goose-svg');
+    function flyFlock(topVh, delay) {
+      setTimeout(() => {
+        const flock = document.createElement('div');
+        flock.className = 'flock';
+        flock.style.top = topVh + 'vh';
+        for (let i = 0; i < 7; i++) {
+          const row = Math.ceil(i / 2), side = i % 2 ? -1 : 1;
+          const g = gooseTpl.content.firstElementChild.cloneNode(true);
+          g.style.left = -row * 75 + 'px';
+          g.style.top = side * row * 35 + 'px';
+          g.style.animationDelay = -Math.random() + 's';
+          const flapDelay = -Math.random() * 0.35 + 's';
+          g.querySelectorAll('.wing').forEach(w => w.style.animationDelay = flapDelay);
+          flock.appendChild(g);
+        }
+        document.body.appendChild(flock);
+        flock.addEventListener('animationend', e => e.target === flock && flock.remove());
+      }, delay);
+    }
+  </script>
 </body>
 </html>
