@@ -2,25 +2,87 @@
 <body background="goose.jpg" style="font-family: chalkboard">
   <h1>NYE PAR TAY</h1>
   <h2>1450 BIG FLAT RD</h2>
+  <h2>7pm ish?</h2>
+  <style>
+    /* Shimmering gold text with twinkling sparkles */
+    #attire span.txt {
+      background: linear-gradient(110deg, #b8860b 35%, #fff8c0 50%, #b8860b 65%) 0 0 / 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 4px #ffd700) drop-shadow(1px 1px 0 #000);
+      animation: shimmer 2.5s linear infinite;
+    }
+    #attire .spark { display: inline-block; animation: twinkle 1.2s ease-in-out infinite; }
+    #attire .spark:last-child { animation-delay: 0.6s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.7) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+    }
+  </style>
+  <h3 id="attire"><span class="spark">✨</span> <span class="txt">Festive attire appreciated</span> <span class="spark">✨</span></h3>
   <b>ACTIVITIES:</b>
   <ul>
 	  <li> FARM FUN </li>
 	  <li> CHAMPAGNE </li>
-	  <li> PSYCHOACTIVES </li>
-	  <li> PRIME RIB (??) </li>
+	  
+	  <li> PRIME RIB? or some other NYE Foods</li>
 	  <li> HOT TUB (small) </li>
           <li> BONFIRE (big?) BRING SCRAP WOOD!!</li>
           <li> EGGS FOR BREAKFAST</li>
           <li> GOOSE HONKING/HANDLING (soft underbelly)</li>
           <li> STARGAZING</li>
-          <li> 4-WHEELER (drunk drivign)</li>
-          <li> FIREWORKS (???)</li>
+          <li> drunk driving the 4-WHEELER</li>
+          <li> PSYCHOACTIVES? </li>
   </ul>
   <p>
-  YOU CAN STAY HERE WE'VE GOT PLENTRY OF SPACE N DA ROADS ARE <b>SLICK!!</b>
+  You can swing by for a short time or stay the night. We have plenty of space and blankets and pillows and the roads are p <b>SLICK!!</b>
   </p>
-  <h3>FUCK PARTIFUL!!!! RSVP BELOW!!!!!</h3>
+  <h3>Let us know if you can come</h3>
   </p>
-  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeU9_Q-zjeEpcPKwpEGy21k240M5mkYmxAwk9W9EfXh_n1rdw/viewform?embedded=true" width="640" height="607" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+  <style>
+    #rsvp { font-family: inherit; font-size: 1.2em; }
+    #rsvp input[type=text] { font: inherit; padding: 4px 8px; border: 3px dashed black; background: rgba(255,255,255,0.8); }
+    /* Gold-on-black button with a moving shimmer */
+    #rsvp button {
+      font: inherit; font-weight: bold; padding: 10px 24px; cursor: pointer;
+      color: #ffd700; border: 3px solid #ffd700; border-radius: 999px;
+      background: linear-gradient(110deg, #111 40%, #5a4a00 50%, #111 60%) 0 0 / 300% 100%;
+      box-shadow: 0 0 10px #ffd700, inset 0 0 6px #ffd700;
+      text-shadow: 0 0 6px #ffd700;
+      animation: shimmer 2.5s linear infinite;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    #rsvp button:hover { transform: scale(1.08) rotate(-2deg); box-shadow: 0 0 25px #ffd700, inset 0 0 10px #ffd700; }
+    #rsvp button:disabled { opacity: 0.6; cursor: wait; }
+    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  </style>
+  <form id="rsvp">
+    <p><label>NAME: <input type="text" name="entry.455224780" required></label></p>
+    <p>+1?
+      <label><input type="radio" name="entry.154422457" value="yes"> YES</label>
+      <label><input type="radio" name="entry.154422457" value="no"> NO</label>
+    </p>
+    <button type="submit">I'M COMING!!!</button>
+  </form>
+  <script>
+    // Post to the Google Form in the background (no-cors: response is opaque)
+    const form = document.getElementById('rsvp');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = 'SENDING...';
+      try {
+        await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeU9_Q-zjeEpcPKwpEGy21k240M5mkYmxAwk9W9EfXh_n1rdw/formResponse', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(new FormData(form)),
+        });
+        form.innerHTML = '<h2>HELL YEAH SEE U THERE!!!</h2>';
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'UH OH TRY AGAIN';
+      }
+    });
+  </script>
 </body>
 </html>
